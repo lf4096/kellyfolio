@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme: ink-on-paper light / blue-slate terminal dark.
+   `positive` / `negative` / `warning` are reserved for market semantics
+   (gains, losses, caution) and are tuned per mode — never reuse `primary`
+   or `destructive` for P&L coloring. */
+@layer base {
+	:root {
+		--background: 220 20% 98%;
+		--foreground: 224 36% 13%;
+		--card: 0 0% 100%;
+		--card-foreground: 224 36% 13%;
+		--popover: 0 0% 100%;
+		--popover-foreground: 224 36% 13%;
+		--primary: 224 71% 45%;
+		--primary-foreground: 220 20% 98%;
+		--secondary: 220 16% 93%;
+		--secondary-foreground: 224 30% 18%;
+		--muted: 220 16% 94%;
+		--muted-foreground: 222 12% 45%;
+		--accent: 222 60% 95%;
+		--accent-foreground: 224 71% 35%;
+		--destructive: 0 72% 46%;
+		--destructive-foreground: 0 0% 100%;
+		--border: 220 14% 88%;
+		--input: 220 14% 86%;
+		--ring: 224 71% 45%;
+		--radius: 0.625rem;
+
+		--positive: 152 60% 33%;
+		--negative: 0 68% 44%;
+		--warning: 36 90% 38%;
+		--warning-bg: 43 96% 92%;
+	}
+
+	.dark {
+		--background: 224 32% 8%;
+		--foreground: 215 25% 90%;
+		--card: 224 28% 11%;
+		--card-foreground: 215 25% 90%;
+		--popover: 224 28% 10%;
+		--popover-foreground: 215 25% 90%;
+		--primary: 217 88% 64%;
+		--primary-foreground: 224 40% 10%;
+		--secondary: 222 22% 18%;
+		--secondary-foreground: 215 25% 88%;
+		--muted: 222 22% 16%;
+		--muted-foreground: 218 12% 60%;
+		--accent: 222 40% 20%;
+		--accent-foreground: 217 88% 74%;
+		--destructive: 0 66% 56%;
+		--destructive-foreground: 0 0% 100%;
+		--border: 222 20% 19%;
+		--input: 222 20% 23%;
+		--ring: 217 88% 64%;
+
+		--positive: 152 52% 50%;
+		--negative: 0 78% 64%;
+		--warning: 41 92% 56%;
+		--warning-bg: 40 60% 14%;
+	}
+}
+
+@layer base {
+	* {
+		@apply border-border;
+	}
+	body {
+		@apply bg-background text-foreground antialiased;
+		font-feature-settings: "rlig" 1, "calt" 1;
+	}
+	/* Drop the up/down spinner buttons on number inputs. */
+	input[type="number"]::-webkit-outer-spin-button,
+	input[type="number"]::-webkit-inner-spin-button {
+		-webkit-appearance: none;
+		margin: 0;
+	}
+	input[type="number"] {
+		-moz-appearance: textfield;
+		appearance: textfield;
+	}
+}

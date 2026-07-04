@@ -1,0 +1,46 @@
+# Secrets — runtime config lives in .env, never in git
+.env
+.env.*
+!.env.example
+
+# Runtime state at the repo root: account snapshots, views, run history —
+# sensitive financial data. Anchored to the root so the kellyfolio/data/
+# SOURCE module is not swept up by the same name.
+/data/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.python-version.local
+
+# Node / Vite
+node_modules/
+dist/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editors / IDEs
+.idea/
+.vscode/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs / temp
+*.log
+*.tmp
