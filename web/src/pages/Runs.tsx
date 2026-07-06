@@ -304,8 +304,8 @@ function CompletedRun({ data }: { data: RunDetailT }) {
 				/>
 				<StatCard
 					label="Gross leverage (target)"
-					value={fmtPctN(r.gross_leverage_target)}
-					hint={`cap ${fmtPct(Number(r.cfg?.max_leverage) || 0)}`}
+					value={r.gross_leverage_target == null ? "—" : `${r.gross_leverage_target.toFixed(2)}x`}
+					hint={`cap ${(Number(r.cfg?.max_leverage) || 0).toFixed(2)}x`}
 				/>
 				<StatCard label="Port. mean / stdev" value={`${fmtPctN(r.port_mean)} / ${fmtPctN(r.port_std)}`} />
 				<StatCard
